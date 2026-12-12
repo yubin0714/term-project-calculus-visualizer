@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 큰 파일: 발표 영상은 저장소 대신 YouTube 일부 공개 링크로
+video/*.mp4
+*.zip
+
+# 임시 캡처
+results/_tmp_*.png
