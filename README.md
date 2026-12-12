@@ -16,7 +16,7 @@ GitHub: <https://github.com/yubin0714/term-project-calculus-visualizer>
 |---|---|
 | **3강 적분·미분 (핵심)** | `src/numerics.py`의 전진·후진·중앙 차분, 왼쪽·오른쪽·중점 직사각형 합, 사다리꼴, 심프슨, 누적 사다리꼴 적분. 모든 장면의 화면 수치를 계산 |
 | **4-1·4-2강 행렬·LSM** | `least_squares_line()`: 정규방정식 (AᵀA)c = Aᵀy를 직접 풀어 log(오차)–log(h) 직선의 기울기 = **수렴 차수**를 추정 (`np.polyfit`은 테스트의 검증 기준으로만 사용) |
-| **12~14강 Git·바이브코딩** | 기능 단위 커밋으로 개발 이력 관리, AI 도구로 만든 코드를 테스트·이론값 비교로 검증 |
+| **12~14강 Git·바이브코딩** | 기능 단위 커밋으로 개발 이력 관리, 버그 수정은 브랜치와 Pull Request로 관리 ([PR #1](https://github.com/yubin0714/term-project-calculus-visualizer/pull/1): `fix/windows-font` → `main`), AI 도구로 만든 코드를 테스트·이론값 비교로 검증 |
 
 **강의 실습 대비 새로 만든 것**
 - 미적분을 처음 배우는 학생용 장면 4종 (할선→접선, 도함수 그래프 그리기, 직사각형 넓이, 미적분의 기본정리)과 단계별 한국어 자막
@@ -47,7 +47,7 @@ GitHub: <https://github.com/yubin0714/term-project-calculus-visualizer>
 | 언어 | Python 3.10 이상 (개발·검증: Python 3.13.18) |
 | 라이브러리 | numpy 2.5.3, matplotlib 3.11.2 (`requirements.txt`: numpy ≥ 1.24, matplotlib ≥ 3.7) |
 | 영상 저장 | ffmpeg 6.1.1 (mp4). 없으면 matplotlib에 포함된 Pillow로 gif 저장 |
-| OS | 개발·검증: Linux (Ubuntu 계열). Windows·macOS용 글꼴 자동 선택과 ffmpeg 설치 방법 포함 |
+| OS | 개발: Linux (Ubuntu 계열) / 실행 확인: Windows (Python 3.12.7, numpy 2.5.5, matplotlib 3.11.2 — 테스트 9/9, `--all --quick` 전체 실행 확인) |
 | 글꼴 | 맑은 고딕(Windows) / AppleGothic(macOS) / 나눔고딕·Noto Sans CJK KR 중 설치된 것을 자동 선택 |
 
 ## 4. 설치 및 실행 방법
@@ -174,6 +174,7 @@ AI 초안을 실행·검증하면서 발견해 수정한 문제
 - 수렴 차수를 모든 점으로 추정하면 1/(1+x²)의 심프슨이 7.25차로 나와, 점근 영역과 반올림 영역을 나눠 추정하도록 바꿨다 (7.2의 4).
 - 표 패널의 글자가 보이지 않던 문제(축 범위가 자동으로 바뀜), 범례·글씨가 곡선을 가리던 문제를 캡처를 보고 찾아 고쳤다.
 - 장면④에서 속도가 0이 되는 t = 4가 계산 격자에 정확히 걸려 부호 변화 검출이 실패하던 문제를 고쳤다.
+- **Windows에서 재현하다 발견한 문제**: Linux에서 만든 결과를 Windows에서 다시 실행하자, 맑은 고딕에 없는 −, ≈ 기호와 로그 눈금의 지수가 네모로 깨졌다. 한글 글꼴에 없는 기호는 DejaVu Sans로 대신 그리도록 글꼴 목록을 지정하고, 로그 축 눈금을 수식 글꼴로 직접 표시하도록 고쳤다. `fix/windows-font` 브랜치에서 작업해 PR #1로 `main`에 병합했고, 수정 후 Windows에서 글꼴 경고 0건, 수치 결과는 동일함을 확인했다.
 
 ## 9. 참고 출처
 - 소프트웨어랩 강의자료 3강(적분·미분), 4-1·4-2강(행렬·LSM), 12~14강(Git·바이브코딩)
