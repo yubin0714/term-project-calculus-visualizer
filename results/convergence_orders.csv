@@ -1,0 +1,22 @@
+﻿category,function,method,method_ko,theory_order,expected_order,estimated_order,r2,points_used,within_tolerance,note
+integration,"$e^x$, [0, 1]",left,왼쪽 직사각형,1,1,0.9978,0.999999,7,True,
+integration,"$e^x$, [0, 1]",right,오른쪽 직사각형,1,1,1.0022,0.999999,7,True,
+integration,"$e^x$, [0, 1]",midpoint,중점 직사각형,2,2,2.0,1.0,7,True,
+integration,"$e^x$, [0, 1]",trapezoid,사다리꼴,2,2,2.0,1.0,7,True,
+integration,"$e^x$, [0, 1]",simpson,심프슨,4,4,3.9997,1.0,6,True,
+integration,"1/(1+x²), [0, 1]",left,왼쪽 직사각형,1,1,0.9978,0.999999,7,True,
+integration,"1/(1+x²), [0, 1]",right,오른쪽 직사각형,1,1,1.0022,0.999999,7,True,
+integration,"1/(1+x²), [0, 1]",midpoint,중점 직사각형,2,2,2.0,1.0,7,True,
+integration,"1/(1+x²), [0, 1]",trapezoid,사다리꼴,2,2,2.0,1.0,7,True,
+integration,"1/(1+x²), [0, 1]",simpson,심프슨,4,6,5.999,1.0,3,True,f‴(a) = f‴(b)라 h⁴ 오차항이 사라져 6차
+integration,"sin x, [0, π]",left,왼쪽 직사각형,1,2,2.0001,1.0,7,True,f(a) = f(b)라 사다리꼴 공식과 같아져 2차
+integration,"sin x, [0, π]",right,오른쪽 직사각형,1,2,2.0001,1.0,7,True,f(a) = f(b)라 사다리꼴 공식과 같아져 2차
+integration,"sin x, [0, π]",midpoint,중점 직사각형,2,2,2.0002,1.0,7,True,
+integration,"sin x, [0, π]",trapezoid,사다리꼴,2,2,2.0001,1.0,7,True,
+integration,"sin x, [0, π]",simpson,심프슨,4,4,4.0009,1.0,7,True,
+differentiation,"$e^x$, x = 1",forward,전진 차분,1,1,1.0052,0.999985,10,True,
+differentiation,"$e^x$, x = 1",backward,후진 차분,1,1,0.9949,0.999985,10,True,
+differentiation,"$e^x$, x = 1",central,중앙 차분,2,2,2.0001,1.0,10,True,
+differentiation,"sin x, x = 1",forward,전진 차분,1,1,1.0031,0.999995,10,True,
+differentiation,"sin x, x = 1",backward,후진 차분,1,1,0.9966,0.999993,10,True,
+differentiation,"sin x, x = 1",central,중앙 차분,2,2,1.9999,1.0,10,True,
