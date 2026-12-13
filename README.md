@@ -16,7 +16,7 @@ GitHub: <https://github.com/yubin0714/term-project-calculus-visualizer>
 |---|---|
 | **3강 적분·미분 (핵심)** | `src/numerics.py`의 전진·후진·중앙 차분, 왼쪽·오른쪽·중점 직사각형 합, 사다리꼴, 심프슨, 누적 사다리꼴 적분. 모든 장면의 화면 수치를 계산 |
 | **4-1·4-2강 행렬·LSM** | `least_squares_line()`: 정규방정식 (AᵀA)c = Aᵀy를 직접 풀어 log(오차)–log(h) 직선의 기울기 = **수렴 차수**를 추정 (`np.polyfit`은 테스트의 검증 기준으로만 사용) |
-| **12~14강 Git·바이브코딩** | 기능 단위 커밋으로 개발 이력 관리, 버그 수정은 브랜치와 Pull Request로 관리 ([PR #1](https://github.com/yubin0714/term-project-calculus-visualizer/pull/1): `fix/windows-font` → `main`), AI 도구로 만든 코드를 테스트·이론값 비교로 검증 |
+| **12~14강 Git·바이브코딩** | 기능 단위 커밋으로 개발 이력 관리, 버그 수정과 코드 정리는 브랜치와 Pull Request로 관리 ([PR #1](https://github.com/yubin0714/term-project-calculus-visualizer/pull/1): `fix/windows-font` → `main`, [PR #2](https://github.com/yubin0714/term-project-calculus-visualizer/pull/2): `refactor/code-quality` → `main`), AI 도구로 만든 코드를 테스트·이론값 비교로 검증 |
 
 **강의 실습 대비 새로 만든 것**
 - 미적분을 처음 배우는 학생용 장면 4종 (할선→접선, 도함수 그래프 그리기, 직사각형 넓이, 미적분의 기본정리)과 단계별 한국어 자막
@@ -54,6 +54,8 @@ GitHub: <https://github.com/yubin0714/term-project-calculus-visualizer>
 
 저장소 맨 위 폴더(README.md가 있는 곳)에서 아래 명령을 그대로 실행합니다.
 
+> **Windows 사용자**: `python`을 입력했을 때 Microsoft Store 안내만 나오거나 아무 반응이 없으면 Python이 설치되지 않은 것입니다. python.org에서 Python 3.12를 설치할 때 **"Add python.exe to PATH"를 체크**하고, 아래 명령의 `python`을 **`py`** 로, `pip`를 **`py -m pip`** 로 바꿔 실행하세요. (예: `py src/test_numerics.py`)
+
 ```bash
 # 1) 가상환경 만들기 (선택)
 python -m venv .venv
@@ -65,14 +67,14 @@ pip install -r requirements.txt
 # 3) 자동 테스트 (9개, 1초 이내)
 python src/test_numerics.py
 
-# 4) 전체 재현: 장면 4개 영상 + 오차 분석 그래프·CSV + results/summary.md  (약 5분)
+# 4) 전체 재현: 장면 4개 영상 + 오차 분석 그래프·CSV + results/summary.md  (약 5~10분, 컴퓨터에 따라 다름)
 python src/main.py --all
 ```
 
 부분 실행과 옵션
 
 ```bash
-python src/main.py --all --quick                  # 저해상도 미리보기 (약 1분 30초)
+python src/main.py --all --quick                  # 저해상도 미리보기 (약 1~3분)
 python src/main.py --scene secant                 # 장면 하나만: secant, derivative, riemann, ftc
 python src/main.py --analysis                     # 오차 분석만 (몇 초)
 python src/main.py --scene riemann --format gif   # gif로 저장
@@ -80,7 +82,8 @@ python src/main.py --scene derivative --func "sin(x)"   # 다른 함수로 새 �
 python src/main.py --scene ftc --func "3*cos(t)"        # 장면 ④는 변수 t 사용
 ```
 
-- mp4 저장에는 ffmpeg가 필요합니다. Windows는 `winget install ffmpeg`, macOS는 `brew install ffmpeg`. 없으면 자동으로 gif로 저장합니다.
+- mp4 저장에는 ffmpeg가 필요합니다. Windows는 `winget install -e --id Gyan.FFmpeg`(설치 후 터미널을 새로 열기), macOS는 `brew install ffmpeg`. 없으면 자동으로 gif로 저장합니다.
+- 결과는 기본으로 `results/`에 저장되어 제출된 결과를 덮어씁니다. 확인만 하려면 `--out quick_test`처럼 다른 폴더를 지정하세요.
 - 함수·구간·n 목록·h 범위 같은 모든 설정은 `data/scenes.json`에 있습니다. 수식에는 `sin, cos, tan, exp, log, sqrt, pi, e` 등과 변수만 쓸 수 있고, 그 밖의 코드는 실행되지 않도록 막았습니다.
 
 ## 5. 프로젝트 구조
@@ -90,10 +93,10 @@ python src/main.py --scene ftc --func "3*cos(t)"        # 장면 ④는 변수 t
 ├── data/scenes.json          장면·분석 설정 (함수, 구간, 프레임 수, h·n 범위)
 ├── src/
 │   ├── main.py               실행 진입점 (명령행 옵션, 결과 요약 생성)
-│   ├── numerics.py           수치 미분·적분, 최소제곱 직선, 수렴 차수  ← 3강·4강 핵심
-│   ├── functions.py          수식 문자열 → 함수 (허용된 이름만)
-│   ├── style.py              한글 글꼴, 색, 자막, 진행 도우미
-│   ├── scene_base.py         장면 공통 틀: 단계(Phase) → 프레임, 영상·CSV·캡처 저장
+│   ├── numerics.py           수치 미분·적분, 고계 도함수 근사, 최소제곱 직선, 수렴 차수  ← 3강·4강 핵심
+│   ├── functions.py          수식 문자열 → 함수 (허용된 문법·이름만)
+│   ├── style.py              한글 글꼴, 색, 부호 판정(증가·감소·0), 자막·수치·공식 상자, 진행 도우미
+│   ├── scene_base.py         장면 공통 틀: 단계(Phase) → 프레임, 영상·CSV·캡처 저장, '멈췄다 가는' 이동 계산
 │   ├── scene_secant.py       장면① 할선 → 접선
 │   ├── scene_derivative.py   장면② 도함수 그래프
 │   ├── scene_riemann.py      장면③ 직사각형 넓이
@@ -104,6 +107,12 @@ python src/main.py --scene ftc --func "3*cos(t)"        # 장면 ④는 변수 t
 ```
 
 장면 하나는 `Phase(이름, 길이, 자막)`의 목록과 `draw(phase, 진행도)` 함수로 정의됩니다. `scene_base.py`가 단계를 프레임으로 펼치고, 매 프레임의 표시값을 `*_values.csv`로 기록하므로 영상에 나온 숫자를 그대로 검증할 수 있습니다.
+
+코드 작성 원칙
+- **계산과 그리기의 분리**: 모든 수치 계산은 `numerics.py`에만 있고, 장면 파일은 그 결과를 그리기만 합니다. 그래서 영상의 숫자와 오차 분석이 같은 함수에서 나옵니다.
+- **작은 함수**: 각 장면의 `build()`·`draw()`는 '할선 갱신', '표 갱신', '넓이 칠하기'처럼 한 가지 일만 하는 작은 함수들을 차례로 부릅니다.
+- **중복 없는 공통 도우미**: 두 장면이 함께 쓰는 '멈췄다 가는 이동'(`scene_base.paused_sweep`)과 부호별 색(`style.sign_color`)은 한 곳에만 있습니다.
+- **이름 있는 상수와 주석**: 멈추는 시간, 이분법 반복 횟수 같은 숫자는 파일 맨 위에 이름과 이유를 적은 상수로 두고, 모든 함수에 하는 일·매개변수·반환값·수학적 근거를 주석으로 적었습니다.
 
 ## 6. 결과 요약
 
@@ -169,12 +178,14 @@ python src/main.py --scene ftc --func "3*cos(t)"        # 장면 ④는 변수 t
 | Claude (Anthropic, claude.ai) | 주제 구체화와 계획서 문안 정리 | 강의 채점 기준표와 대조해 직접 수정 |
 | Claude | 코드 초안: 수치 모듈, 장면 4종, 분석·실행 코드 | `src/test_numerics.py` 9개 테스트(손계산 값, 정확해가 알려진 다항식, `np.polyfit`과 LSM 비교, 위험한 수식 거부), 21개 수렴 차수와 이론값 비교, 장면별 프레임 캡처를 직접 보며 레이아웃 확인, 모든 코드를 읽고 설명할 수 있는지 확인 |
 | Claude | 그래프 설계, README·발표자료·대본 초안 | 그래프 수치를 `results/*.csv`와 대조, 발표 내용은 직접 말하며 수정 |
+| Claude | 코드 리뷰와 리팩터링(긴 함수 분리, 중복 제거, 주석 보강) | 리팩터링 전후로 전체를 다시 실행해 프레임별 표시값 CSV·분석 CSV·캡처 이미지가 모두 같은지 대조 |
 
 AI 초안을 실행·검증하면서 발견해 수정한 문제
 - 수렴 차수를 모든 점으로 추정하면 1/(1+x²)의 심프슨이 7.25차로 나와, 점근 영역과 반올림 영역을 나눠 추정하도록 바꿨다 (7.2의 4).
 - 표 패널의 글자가 보이지 않던 문제(축 범위가 자동으로 바뀜), 범례·글씨가 곡선을 가리던 문제를 캡처를 보고 찾아 고쳤다.
 - 장면④에서 속도가 0이 되는 t = 4가 계산 격자에 정확히 걸려 부호 변화 검출이 실패하던 문제를 고쳤다.
 - **Windows에서 재현하다 발견한 문제**: Linux에서 만든 결과를 Windows에서 다시 실행하자, 맑은 고딕에 없는 −, ≈ 기호와 로그 눈금의 지수가 네모로 깨졌다. 한글 글꼴에 없는 기호는 DejaVu Sans로 대신 그리도록 글꼴 목록을 지정하고, 로그 축 눈금을 수식 글꼴로 직접 표시하도록 고쳤다. `fix/windows-font` 브랜치에서 작업해 PR #1로 `main`에 병합했고, 수정 후 Windows에서 글꼴 경고 0건, 수치 결과는 동일함을 확인했다.
+- **코드 품질 정리 (PR #2)**: 코드 리뷰에서 지적된 점을 `refactor/code-quality` 브랜치에서 고쳤다. 두 장면에 거의 똑같이 들어 있던 '멈췄다 가는' 이동 계산을 `scene_base.paused_sweep` 하나로 합치고, 네 번 반복되던 부호별 색 판정을 `style.sign_of`·`sign_color`로 통일했다. 70줄이 넘던 `draw()`를 기능별 작은 함수로 나누고, 쓰지 않는 함수를 지우고, 분석 파일에 있던 2계·3계 도함수 근사를 `numerics.py`로 옮겼다. 매직넘버는 이름 있는 상수로 바꾸고 모든 함수에 매개변수·반환값·수학적 근거 주석을 달았다. 결과가 바뀌지 않았는지 리팩터링 전후 출력 전체를 대조했다.
 
 ## 9. 참고 출처
 - 소프트웨어랩 강의자료 3강(적분·미분), 4-1·4-2강(행렬·LSM), 12~14강(Git·바이브코딩)
